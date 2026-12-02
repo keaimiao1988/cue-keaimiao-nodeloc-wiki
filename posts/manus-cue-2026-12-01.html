@@ -89,7 +89,7 @@
 <a class="backlink" href="../index.html#card-manus-cue-2026-12-01">← 返回首页</a>
 
 <h1>Manus Cue 调研：一个被传言包围的官方产品</h1>
-<p class="meta">发布于 2026 年 12 月 1 日，最后更新于 2026 年 12 月 2 日 · 调研范围：官方页面、应用商店条目、GitHub 公开仓库 · 身份核查 8 项 · 收录项目 11 组</p>
+<p class="meta">发布于 2026 年 12 月 1 日，最后更新于 2026 年 12 月 2 日 · 调研范围：官方页面、应用商店条目、GitHub 公开仓库 · 身份核查 8 项 · 收录项目 12 组</p>
 
 <p class="lede">2026 年 11 月 27 日，我们第一次检索「Manus Cue」时，给出的结论是四个字：真假难辨。当时能找到的只有碎片化的自媒体转述、一个含义不明的词「MEETCUE」，以及大量同名噪声——没有任何一手出处能把这个产品钉死。两个月后我们系统重查了一遍，结论翻转：<strong>Cue 是 Manus（manus.im，开发主体 Butterfly Effect Pte. Ltd.）真实存在的官方产品</strong>，于 2026 年 9 月 28 日随 Manus 2.0 一同发布，官方写法是「Cue by Manus」，官网 cue.im，iOS 与 Android 双端在架。传言包围它的原因也同样清楚了：邀请制制造信息真空、产品闭源没有公开文档、名字只有三个字母且撞名严重。本文完整记录核查过程、产品形态、邀请制的来龙去脉、竞品坐标与 GitHub 社区生态；凡是没有官方出处的说法，全部单独关进第七章的「未证实清单」，不与事实混写。</p>
 
@@ -175,7 +175,7 @@
 
 <h2 id="github">五、GitHub 社区生态：没有官方仓库，只有技能与平替</h2>
 
-<p>先把量级说在前面，免得读者带着 Muse 篇的预期进来：<strong>Cue 在 GitHub 上没有官方仓库，也没有出现逆向 API 封装热潮</strong>。原因不难理解——没有公开 API、产品邀请制、用户基数尚小，逆向封装无从下手也无利可图。GitHub 上与 Cue 直接相关的只有三类东西：社区为 Cue 制作的<strong>可导入技能（Skills）</strong>、把 Cue 列为对标对象的<strong>开源平替</strong>、以及个别<strong>用 Cue 搭建的作品</strong>。除平替类借了其他产品的光之外，Cue 专用仓库全部是 0 星或个位数星——如实呈现，不拔高。</p>
+<p>先把量级说在前面，免得读者带着 Muse 篇的预期进来：<strong>Cue 在 GitHub 上没有官方仓库，也没有出现逆向 API 封装热潮</strong>——只有一个单点例外（见 5.4）。原因不难理解——没有公开 API、产品邀请制、用户基数尚小，逆向封装无从下手也无利可图。GitHub 上与 Cue 直接相关的有四类东西：社区为 Cue 制作的<strong>可导入技能（Skills）</strong>、把 Cue 列为对标对象的<strong>开源平替</strong>、个别<strong>用 Cue 搭建的作品</strong>，以及 2026 年 11 月下旬出现的首个<strong>第三方客户端 / 协议解析</strong>项目。除平替类借了其他产品的光之外，Cue 专用仓库全部是 0 星或个位数星——如实呈现，不拔高。</p>
 
 <h3>5.1 社区技能生态</h3>
 
@@ -210,6 +210,15 @@
 <tr><td class="repo"><a href="https://github.com/jihun1440-svg/manus-cues">jihun1440-svg/manus-cues</a></td><td class="num">0</td><td class="num">0</td><td>—</td><td>2026-10-15</td><td>无描述仓库，2026-10-15 创建，仅凭名字与 Cue 相关，内容无法判定</td><td>存疑</td></tr>
 </table></div>
 
+<h3>5.4 第三方客户端与协议解析</h3>
+
+<p>2026-11-23，日本开发者 puyokura 把 Cue 官方 Android APK（26.19.1）静态解析后做成 Rust 命令行客户端：静态抽出 252 个 RPC、实测认证路径（电话 + 短信 / 密码，须带 <code>x-product-name: manus-agents</code> 请求头），并内置 17 个工具的 MCP 服务器。这是本站收录的首个「客户端 / 协议」类项目——它修正了「无人逆向」的旧图景，但量级仍是单人、1 星，离 Muse 那边的封装热潮相去甚远。作者自述真实短信登录的完整跑通尚未实施，本站按其原文标注。详见 <a href="/posts/puyokura-cue-cli.html">项目帖 NO.009</a>。</p>
+
+<div class="table-wrap"><table>
+<tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>最近更新</th><th>简介</th><th>关系</th></tr>
+<tr><td class="repo"><a href="https://github.com/puyokura/cue-cli">puyokura/cue-cli</a></td><td class="num">1</td><td class="num">0</td><td>Rust</td><td>2026-11-28</td><td>逆向官方 Android APK 的独立命令行客户端：252 个 RPC 的实测协议文档、电话登录、会话与沙箱查询，内置 MCP 服务器（AGPL-3.0）；作者自述真实短信登录完走未实施</td><td>第三方客户端 / 协议解析（非官方）</td></tr>
+</table></div>
+
 <p class="note">说明：GitHub 上「manus」系最大的社区生态是 OpenManus（FoundationAgents/OpenManus，59,070 星）等对 <strong>Manus 主产品</strong>的开源复刻，与 Cue 无关，本帖不列入项目表，仅在此一句带过。</p>
 
 <h2 id="timeline">六、时间线</h2>
@@ -226,6 +235,7 @@
 <tr><td>2026-10-17</td><td>GitHub 上出现成批 cue-skill-* 社区技能仓库，社区生态最早的可见痕迹</td><td>社区动态</td></tr>
 <tr><td>2026-10-22</td><td>App Store 内购清单被读到含 Cue Pro $100、Cue Max $200 与 $2,000、Cloud Computer $39</td><td>商店记录（二手）</td></tr>
 <tr><td>2026-11-05</td><td>personalagentbench 复查：Google Play 50K+ 下载、约 2,700 条评论；MEETCUE 是否仍可用——该站亦表示未验证</td><td>第三方核查</td></tr>
+<tr><td>2026-11-23</td><td>GitHub 出现首个 Cue 第三方客户端 / 协议解析项目 puyokura/cue-cli（逆向官方 Android APK 的 Rust CLI，1 星）</td><td>社区动态</td></tr>
 <tr><td>2026-11-26</td><td>AppBrain 记录 Google Play 安装量达 100K+，版本 26.19.5</td><td>第三方数据</td></tr>
 <tr><td>2026-11-30</td><td>媒体报道 Cue 推出「Cue's phone」外呼能力：智能体可用自己的号码代用户拨打电话、不另行收费；官网 cue.im 当前 Phone 文案亦已写作「Make calls, take calls」（拨打与接听并列）</td><td>媒体报道（PANews，Phemex News 转载）</td></tr>
 <tr><td>2026-12-01</td><td>本站复查：cue.im 在线；App Store 版本已到 26.19.8（当日发布）、158 条评分约 4.6 星，仍在高频更新，商店文案仍为邀请制 + Plus 免费；帮助中心原文与 Microsoft Store 商店页完成直接核查，两项由二手升级为证实（见第一章）</td><td>本站核查</td></tr>
