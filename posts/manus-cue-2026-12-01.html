@@ -89,7 +89,7 @@
 <a class="backlink" href="../index.html#card-manus-cue-2026-12-01">← 返回首页</a>
 
 <h1>Manus Cue 调研：一个被传言包围的官方产品</h1>
-<p class="meta">发布于 2026 年 12 月 1 日，最后更新于 2026 年 12 月 1 日（晚间复核） · 调研范围：官方页面、应用商店条目、GitHub 公开仓库 · 身份核查 8 项 · 收录项目 9 组</p>
+<p class="meta">发布于 2026 年 12 月 1 日，最后更新于 2026 年 12 月 2 日 · 调研范围：官方页面、应用商店条目、GitHub 公开仓库 · 身份核查 8 项 · 收录项目 11 组</p>
 
 <p class="lede">2026 年 11 月 27 日，我们第一次检索「Manus Cue」时，给出的结论是四个字：真假难辨。当时能找到的只有碎片化的自媒体转述、一个含义不明的词「MEETCUE」，以及大量同名噪声——没有任何一手出处能把这个产品钉死。两个月后我们系统重查了一遍，结论翻转：<strong>Cue 是 Manus（manus.im，开发主体 Butterfly Effect Pte. Ltd.）真实存在的官方产品</strong>，于 2026 年 9 月 28 日随 Manus 2.0 一同发布，官方写法是「Cue by Manus」，官网 cue.im，iOS 与 Android 双端在架。传言包围它的原因也同样清楚了：邀请制制造信息真空、产品闭源没有公开文档、名字只有三个字母且撞名严重。本文完整记录核查过程、产品形态、邀请制的来龙去脉、竞品坐标与 GitHub 社区生态；凡是没有官方出处的说法，全部单独关进第七章的「未证实清单」，不与事实混写。</p>
 
@@ -118,7 +118,7 @@
 <tr><th>核查项</th><th>结论</th><th>说明</th></tr>
 <tr><td>官方发布博客</td><td class="ok">✅ 证实</td><td><a href="https://manus.im/blog/introducing-manus-2-0">《Introducing Manus 2.0》</a>第 3 节标题即「Cue: A new app from Manus」，含产品定义、四件套、群聊协作、扫码建智能体与邀请制原文，本次检索直接读到原文</td></tr>
 <tr><td>官方产品官网</td><td class="ok">✅ 证实</td><td><a href="https://cue.im">cue.im</a> 于 2026-12-01 抓取时在线，标题「Cue AI – Personal AI Agents With Their Own Identity」，页面素材托管在 Manus 官方 CDN（files.manuscdn.com），内容与博客口径一致</td></tr>
-<tr><td>App Store 条目</td><td class="ok">✅ 证实</td><td><a href="https://apps.apple.com/us/app/cue-by-manus/id6808613358">Cue by Manus（id6808613358）</a>，卖家 BUTTERFLY EFFECT PTE. LTD.，卖家网站为 cue.im；2026-10-08 上架，更新极频繁（11 月下旬已到 26.19.x）；文案明示需要邀请码、获得资格后 Plus 会员免费包含</td></tr>
+<tr><td>App Store 条目</td><td class="ok">✅ 证实</td><td><a href="https://apps.apple.com/us/app/cue-by-manus/id6808613358">Cue by Manus（id6808613358）</a>，卖家 BUTTERFLY EFFECT PTE. LTD.，卖家网站为 cue.im；2026-10-08 上架，更新极频繁（2026-12-01 已到 26.19.8，2026-12-02 复核仍为该版）；文案明示需要邀请码、获得资格后 Plus 会员免费包含</td></tr>
 <tr><td>Google Play 条目</td><td class="ok">✅ 证实</td><td><a href="https://play.google.com/store/apps/details?id=ai.manus.agents">包名 ai.manus.agents</a>，开发者同为 Butterfly Effect，支持邮箱 contact@manus.im；据 AppBrain 2026-11-26 记录，安装量已达 100K+、约 2,820 条评分（约 4.37 星）</td></tr>
 <tr><td>官方帮助中心</td><td class="ok">✅ 证实</td><td><a href="https://help.manus.im/en/articles/17190150-what-is-new-in-manus-2-0">「What is new in Manus 2.0?」</a>（help.manus.im，2026-10-01 发布）已由本站直接抓取原文核对：Cue 需要邀请码、已有 Manus 用户从侧边栏 Agents (Cue!) 标签扫码下载、邀请码可能经邮件送达，四件套表述与官方博客一致（2026-12-01 晚间复核时由「二手一致」升级为直接证实）</td></tr>
 <tr><td>Microsoft Store 条目</td><td class="ok">✅ 证实</td><td>本站已直接打开 <a href="https://apps.microsoft.com/detail/9pdxfbwzntnj">Microsoft Store 商店页</a>核对：免费 Windows 版「Cue by Manus」，开发与发布者均为「Manus AI」，2026-09-29 上架、含内购、最近更新 2026-11-29，与 personalagentbench 此前记录一致（2026-12-01 晚间复核时由「二手核查」升级为直接证实）</td></tr>
@@ -184,9 +184,11 @@
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>最近更新</th><th>简介</th><th>关系</th></tr>
 <tr><td class="repo"><a href="https://github.com/davidchim/cue-skills">davidchim/cue-skills</a></td><td class="num">0</td><td class="num">0</td><td>Python</td><td>2026-11-30</td><td>79 个供 Manus Cue 导入的 Agent Skills，每个文件夹含一份 SKILL.md</td><td>社区技能包（Cue 专用）</td></tr>
+<tr><td class="repo"><a href="https://github.com/davidchim/cue-skills-all">davidchim/cue-skills-all</a></td><td class="num">0</td><td class="num">0</td><td>—</td><td>2026-11-30</td><td>同一批 79 技能的一键导入版：压成 81 个自包含 SKILL.md 文件，绕过 Cue 的 GitHub 导入 100 文件上限，导入后为 all-skills 总技能</td><td>社区技能包（Cue 专用）</td></tr>
 <tr><td class="repo"><a href="https://github.com/krezna06/cue-by-manus-skills">krezna06/cue-by-manus-skills</a></td><td class="num">0</td><td class="num">0</td><td>Python</td><td>2026-11-28</td><td>「Cue by Manus Useful Skills Pack」：6 个 Cue 专用技能，零依赖 Python 3 沙箱 CLI，附 .skill 打包文件</td><td>社区技能包（Cue 专用）</td></tr>
 <tr><td class="repo"><a href="https://github.com/cristiankweber/cue-skill-brainstorming">cristiankweber/cue-skill-* 系列</a></td><td class="num">0（每仓）</td><td class="num">0</td><td>多种（JS/Python/TS）</td><td>2026-10-17</td><td>同一作者集中发布的成系列单技能仓库，均标注「Custom Manus Agent Skill…packaged for import into Cue」；已见 brainstorming、humanizer、content-research-writer、exploratory-data-analysis、image-enhancer、scikit-survival、statistical-analysis、systematic-debugging、test-driven-development、webapp-testing、video-prompting、web-design-guidelines、medical-procedure-reference、medical-auth-coverage、vida-layout-refactor 等 15 个</td><td>社区技能（Cue 专用，系列仓库）</td></tr>
 <tr><td class="repo"><a href="https://github.com/Basinhackteam-tool/Cue-Skill">Basinhackteam-tool/Cue-Skill</a></td><td class="num">0</td><td class="num">0</td><td>—</td><td>2026-11-29</td><td>自述为与 Cue 相关的技能，内容与定位含糊</td><td>社区技能（存疑，仅记录存在）</td></tr>
+<tr><td class="repo"><a href="https://github.com/FajarMelfiano/skills">FajarMelfiano/skills</a></td><td class="num">1</td><td class="num">0</td><td>—</td><td>2026-11-16</td><td>约 2400+ 技能的聚合库（6391 文件），为导入 Cue by Manus 而建，主体来自 opencode 技能合集，附安全筛查说明；另有同名作者的 skills-penting 子集库</td><td>社区技能包（聚合，可导入 Cue）</td></tr>
 </table></div>
 
 <h3>5.2 开源平替（把 Cue 列为对标竞品）</h3>
@@ -195,7 +197,7 @@
 
 <div class="table-wrap"><table>
 <tr><th>仓库</th><th class="num">Stars</th><th class="num">Forks</th><th>语言</th><th>最近更新</th><th>简介</th><th>关系</th></tr>
-<tr><td class="repo"><a href="https://github.com/Anil-matcha/suparagent">Anil-matcha/suparagent</a></td><td class="num">7233</td><td class="num">947</td><td>Python</td><td>2026-12-01</td><td>开源自托管「个人智能体同事」：具名智能体、各自隔离的电脑、行动前需批准；自述为 Grok Bot、OpenAI Dots、Meta Muse、Instinct 与 Manus Cue 的开源替代</td><td>第三方平替（对标含 Cue）</td></tr>
+<tr><td class="repo"><a href="https://github.com/Anil-matcha/suparagent">Anil-matcha/suparagent</a></td><td class="num">7243</td><td class="num">950</td><td>Python</td><td>2026-12-02</td><td>开源自托管「个人智能体同事」：具名智能体、各自隔离的电脑、行动前需批准；自述为 Grok Bot、OpenAI Dots、Meta Muse、Instinct 与 Manus Cue 的开源替代</td><td>第三方平替（对标含 Cue）</td></tr>
 <tr><td class="repo"><a href="https://github.com/xAmirHamza77/Poka-Bot">xAmirHamza77/Poka-Bot</a></td><td class="num">8</td><td class="num">2</td><td>Python</td><td>2026-11-27</td><td>开源自托管 AI 智能体工作区（MIT），自述为 OpenAI Dots、Meta Muse、Grok Bot、Instinct、Manus Cue 等的替代，早期原型</td><td>第三方平替（对标含 Cue）</td></tr>
 </table></div>
 
@@ -227,11 +229,12 @@
 <tr><td>2026-11-26</td><td>AppBrain 记录 Google Play 安装量达 100K+，版本 26.19.5</td><td>第三方数据</td></tr>
 <tr><td>2026-11-30</td><td>媒体报道 Cue 推出「Cue's phone」外呼能力：智能体可用自己的号码代用户拨打电话、不另行收费；官网 cue.im 当前 Phone 文案亦已写作「Make calls, take calls」（拨打与接听并列）</td><td>媒体报道（PANews，Phemex News 转载）</td></tr>
 <tr><td>2026-12-01</td><td>本站复查：cue.im 在线；App Store 版本已到 26.19.8（当日发布）、158 条评分约 4.6 星，仍在高频更新，商店文案仍为邀请制 + Plus 免费；帮助中心原文与 Microsoft Store 商店页完成直接核查，两项由二手升级为证实（见第一章）</td><td>本站核查</td></tr>
+<tr><td>2026-12-02</td><td>本站每日复查：App Store 与 Google Play 均已到 26.19.8（12 月 1 日发布，修 bug 更新）、macOS Homebrew cask 1.2.7（12 月 1 日）；邀请制与定价无变化；suparagent 涨至 7243 星（单日 +10，因与高星席位重复，涨星席位仍虚位以待）；新增收录 davidchim/cue-skills-all 与 FajarMelfiano/skills 两个技能包</td><td>本站核查</td></tr>
 </table></div>
 
 <h2 id="unverified">七、未证实清单（以下说法均无官方出处）</h2>
 
-<p>这一章是本文存在的理由之一。Cue 被传言包围，很大程度上是因为邀请制 + 闭源制造了信息真空，而真空总会有人来填。以下六条是流传较广、但截至 2026-12-01 本轮复核仍<strong>无法证实</strong>的说法——引用 Cue 相关信息时请绕开它们，或连同「未证实」标注一起引用。本轮已销账一条：原列第五的「Microsoft Store 条目细节」已直接打开商店页核查证实，移回第一章：</p>
+<p>这一章是本文存在的理由之一。Cue 被传言包围，很大程度上是因为邀请制 + 闭源制造了信息真空，而真空总会有人来填。以下六条是流传较广、但截至 2026-12-02 本轮复核仍<strong>无法证实</strong>的说法——引用 Cue 相关信息时请绕开它们，或连同「未证实」标注一起引用。本轮已销账一条：原列第五的「Microsoft Store 条目细节」已直接打开商店页核查证实，移回第一章：</p>
 
 <div class="warn">
 <ol style="margin: 4px 0; padding-left: 20px;">
