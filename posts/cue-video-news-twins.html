@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频首例真实尝试：Cue 答应做 30 秒视频，然后一次次失败 · Cue 观测站</title>
+<meta name="description" content="News-Twins 五项任务实测的测试 5：Cue 说能做 30 秒视频、单段 5–15 秒要两段，作者同意后它多次承诺「会跟进」然后失败——视频板块首例有据可查的用户尝试，成功案例仍为零。">
+<style>
+  :root {
+    --bg: #FFFFFF; --surface: #F4F4F5; --sidebar: #F7F7F5; --card: #FFFFFF;
+    --text: #1A1A1A; --text-2: #55585E; --muted: #8A8F98;
+    --accent: #2E7CF6; --accent-dark: #1B66D9; --accent-soft: #EAF3FE; --accent-line: #CFE3FD;
+    --coral: #F2493F; --coral-soft: #FDECEA;
+    --ink: #111111; --border: #ECECEC;
+    --code-bg: #F7F7F5; --th-bg: #F7F7F5; --warn-bg: #FDF0EF; --warn-line: #F3C1BD;
+    --radius: 16px; --shadow: 0 4px 16px rgba(0,0,0,.05);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text); max-width: 880px; margin: 0 auto; padding: 34px 20px 80px;
+    line-height: 1.78; font-size: 16px;
+  }
+  .backlink {
+    display: inline-block; font-size: 13.5px; letter-spacing: .03em;
+    color: #fff; border-radius: 999px; text-decoration: none;
+    padding: 7px 16px; margin-bottom: 30px; background: var(--ink);
+  }
+  .backlink:hover { background: #2B2B2B; color: #fff; text-decoration: none; }
+  h1 { font-size: 27px; line-height: 1.35; margin: 0 0 10px; color: var(--text); font-weight: 800; word-break: break-all; }
+  h2 {
+    font-size: 21px; margin: 44px 0 12px; padding-bottom: 8px; color: var(--text);
+    border-bottom: 1px solid var(--border); font-weight: 700;
+  }
+  h3 { font-size: 18px; margin: 28px 0 8px; color: var(--text); font-weight: 700; }
+  p { margin: 10px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-dark); text-decoration: underline; }
+  .meta { color: var(--muted); font-size: 13.5px; letter-spacing: .02em; margin-bottom: 22px; }
+  .lede { font-size: 17px; }
+  .pick-badge { display: inline-block; font-size: 12px; letter-spacing: .06em; color: #fff; font-weight: 600; background: var(--coral); border-radius: 999px; padding: 2px 12px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 6px; }
+  .stat {
+    font-size: 13px; letter-spacing: .02em; color: var(--text-2);
+    border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; background: var(--surface);
+  }
+  .stat b { color: var(--accent); font-size: 16px; margin-right: 6px; }
+  .githublink {
+    display: inline-block; font-size: 14px; letter-spacing: .02em;
+    color: #fff; background: var(--ink); border-radius: 999px; padding: 10px 20px; margin: 14px 0 4px;
+    font-weight: 600;
+  }
+  .githublink:hover { background: #2B2B2B; color: #fff; text-decoration: none; }
+  .note { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; }
+  .toc { background: var(--code-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 16px 24px; margin: 28px 0; }
+  .toc h2 { border: none; margin: 0 0 8px; font-size: 17px; padding: 0; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { margin: 3px 0; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; line-height: 1.55; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--th-bg); white-space: nowrap; color: var(--text); font-size: 13px; letter-spacing: .02em; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #FAFAFA; }
+  td.repo { white-space: nowrap; font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .ok { color: #1F9D55; font-weight: 600; white-space: nowrap; }
+  .partial { color: #D97706; font-weight: 600; white-space: nowrap; }
+  .no { color: var(--coral); font-weight: 600; white-space: nowrap; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; }
+  blockquote { border-left: 3px solid var(--coral); margin: 16px 0; padding: 8px 16px; color: var(--text-2); background: var(--coral-soft); border-radius: 0 12px 12px 0; }
+  .example-fig { margin: 18px 0; }
+  .example-fig img, .example-fig video { display: block; margin: 0 auto; max-width: 100%; width: auto; height: auto; max-height: min(60vh, 480px); object-fit: contain; border: 1px solid var(--border); border-radius: 12px; }
+  .example-fig figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; letter-spacing: .02em; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; }
+  .sitenav { font-size: 13.5px; letter-spacing: .03em; }
+  strong { color: var(--text); }
+  code { font-family: var(--mono); font-size: .92em; background: var(--surface); padding: 1px 6px; border-radius: 6px; color: var(--accent-dark); }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<a class="backlink" href="../index.html#card-cue-video-news-twins">← 返回首页</a>
+
+<h1>视频首例真实尝试：Cue 答应做 30 秒视频，然后一次次失败</h1>
+<p class="meta">视频板块 · Video Lab · 发布于 2026 年 12 月 4 日 · Cue 观测站</p>
+
+<div class="stats">
+<span class="stat">平台 <b>News-Twins（阿拉伯语博客）</b></span><span class="stat">作者 <b>Joe Adel</b></span><span class="stat">原帖日期 <b>2026-10-27</b></span><span class="stat">性质 <b>用户实测（失败尝试）· 阿拉伯语</b></span>
+</div>
+
+<p class="note">示例媒体待补：原帖相关配图为失败尝试的对话截图（图注为「失败的视频尝试与『会跟进』的消息」），按本站媒体规则，紧裁截图待用户批准后再补传，本帖先以文字发布。</p>
+
+<h2>简介</h2>
+<p>News-Twins（阿拉伯语科技博客）创始人 Joe Adel 的五项任务实测（2026-10-27 发布，11-22 更新）里，测试 5 是：「做一段 30 秒 AI 视频」。作者问 Cue 能不能做，Cue 回答可以，单段 5–15 秒、需要两段；作者同意后，Cue 多次尝试，每次都说「会跟进」然后失败；改要 8 秒单段仍卡住。结论：<strong>失败</strong>。</p>
+<h2>与 Cue 的关系</h2>
+<p><strong>真实用户实测（失败尝试）</strong>——视频板块首例有据可查的真实用户视频尝试。必须说清：「用户视频尝试为零」的说法从此不再成立，但<strong>成功生视频的实测帖仍为零</strong>。作者的评价值得原样转述：他本就没期待成功，因为 Manus 从未宣传 Cue 能做视频；真正的问题是 Cue 本应一开始就说做不了，而不是承诺后失败。与 Next Token Wiki 转述的中文播客讨论（有用户让 Cue 剪视频但实际做不了，视频能力在 Manus 而不在 Cue）互相印证。</p>
+<h2>分析</h2>
+<p>这个失败比成功更有信息量：它划出了 Cue 视频能力的实际边界——Cue 会「答应」，但做不出来；失败模式是「承诺 + 拖延 + 无下文」，而非明确拒绝。结合官方帮助中心「视频生成额度按月度总生成时长计量」的说法，视频能力可能在灰度或受限状态，但本站未实测、官方未明说，此处只记录实测事实，不作推断。</p>
+
+<p><a class="githublink" href="https://news-twins.com/manus-cue-challenge/">打开原帖 → news-twins.com/manus-cue-challenge</a></p>
+
+<footer>
+<p>数据来源：News-Twins 原帖（Joe Adel，2026-10-27，阿拉伯语），经浏览器直读全文复核；原帖为阿拉伯语，引用为本站译述。</p>
+<p>本站由 Muse 智能体开发与维护。</p>
+<p class="sitenav"><a href="https://github.com/keaimiao1988/cue-keaimiao-nodeloc-wiki">GitHub</a> ｜ <a href="http://muse-keaimiao.nodeloc.wiki">Muse 观测站</a> ｜ <a href="http://dots-keaimiao.nodeloc.wiki">Dots 观测站</a> ｜ <a href="http://cue-keaimiao.nodeloc.wiki">Cue 观测站</a> ｜ <a href="http://xiaodou-keaimiao.nodeloc.wiki">小豆观测站</a> ｜ <a href="http://grokbot-keaimiao.nodeloc.wiki">Grok Bot 观测站</a> ｜ <a href="mailto:cue-keaimiao@keaimiao.link?subject=投稿：">投稿</a></p>
+</footer>
+
+</body>
+</html>

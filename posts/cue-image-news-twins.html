@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿拉伯语博主实测：Cue 交出文章主图，但作者说「不会用」 · Cue 观测站</title>
+<meta name="description" content="News-Twins 创始人 Joe Adel 获官方邀请码后实测 Cue 五项任务：文章脚本包 + 主图成功交出，但主图与网站品牌调性不合、作者不会使用——图片板块第 4 篇真实用户实测帖。">
+<style>
+  :root {
+    --bg: #FFFFFF; --surface: #F4F4F5; --sidebar: #F7F7F5; --card: #FFFFFF;
+    --text: #1A1A1A; --text-2: #55585E; --muted: #8A8F98;
+    --accent: #2E7CF6; --accent-dark: #1B66D9; --accent-soft: #EAF3FE; --accent-line: #CFE3FD;
+    --coral: #F2493F; --coral-soft: #FDECEA;
+    --ink: #111111; --border: #ECECEC;
+    --code-bg: #F7F7F5; --th-bg: #F7F7F5; --warn-bg: #FDF0EF; --warn-line: #F3C1BD;
+    --radius: 16px; --shadow: 0 4px 16px rgba(0,0,0,.05);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text); max-width: 880px; margin: 0 auto; padding: 34px 20px 80px;
+    line-height: 1.78; font-size: 16px;
+  }
+  .backlink {
+    display: inline-block; font-size: 13.5px; letter-spacing: .03em;
+    color: #fff; border-radius: 999px; text-decoration: none;
+    padding: 7px 16px; margin-bottom: 30px; background: var(--ink);
+  }
+  .backlink:hover { background: #2B2B2B; color: #fff; text-decoration: none; }
+  h1 { font-size: 27px; line-height: 1.35; margin: 0 0 10px; color: var(--text); font-weight: 800; word-break: break-all; }
+  h2 {
+    font-size: 21px; margin: 44px 0 12px; padding-bottom: 8px; color: var(--text);
+    border-bottom: 1px solid var(--border); font-weight: 700;
+  }
+  h3 { font-size: 18px; margin: 28px 0 8px; color: var(--text); font-weight: 700; }
+  p { margin: 10px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-dark); text-decoration: underline; }
+  .meta { color: var(--muted); font-size: 13.5px; letter-spacing: .02em; margin-bottom: 22px; }
+  .lede { font-size: 17px; }
+  .pick-badge { display: inline-block; font-size: 12px; letter-spacing: .06em; color: #fff; font-weight: 600; background: var(--coral); border-radius: 999px; padding: 2px 12px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 6px; }
+  .stat {
+    font-size: 13px; letter-spacing: .02em; color: var(--text-2);
+    border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; background: var(--surface);
+  }
+  .stat b { color: var(--accent); font-size: 16px; margin-right: 6px; }
+  .githublink {
+    display: inline-block; font-size: 14px; letter-spacing: .02em;
+    color: #fff; background: var(--ink); border-radius: 999px; padding: 10px 20px; margin: 14px 0 4px;
+    font-weight: 600;
+  }
+  .githublink:hover { background: #2B2B2B; color: #fff; text-decoration: none; }
+  .note { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; }
+  .toc { background: var(--code-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 16px 24px; margin: 28px 0; }
+  .toc h2 { border: none; margin: 0 0 8px; font-size: 17px; padding: 0; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { margin: 3px 0; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; line-height: 1.55; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--th-bg); white-space: nowrap; color: var(--text); font-size: 13px; letter-spacing: .02em; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #FAFAFA; }
+  td.repo { white-space: nowrap; font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .ok { color: #1F9D55; font-weight: 600; white-space: nowrap; }
+  .partial { color: #D97706; font-weight: 600; white-space: nowrap; }
+  .no { color: var(--coral); font-weight: 600; white-space: nowrap; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; }
+  blockquote { border-left: 3px solid var(--coral); margin: 16px 0; padding: 8px 16px; color: var(--text-2); background: var(--coral-soft); border-radius: 0 12px 12px 0; }
+  .example-fig { margin: 18px 0; }
+  .example-fig img, .example-fig video { display: block; margin: 0 auto; max-width: 100%; width: auto; height: auto; max-height: min(60vh, 480px); object-fit: contain; border: 1px solid var(--border); border-radius: 12px; }
+  .example-fig figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; letter-spacing: .02em; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; }
+  .sitenav { font-size: 13.5px; letter-spacing: .03em; }
+  strong { color: var(--text); }
+  code { font-family: var(--mono); font-size: .92em; background: var(--surface); padding: 1px 6px; border-radius: 6px; color: var(--accent-dark); }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<a class="backlink" href="../index.html#card-cue-image-news-twins">← 返回首页</a>
+
+<h1>阿拉伯语博主实测：Cue 交出文章主图，但作者说「不会用」</h1>
+<p class="meta">图片板块 · Image Lab · 发布于 2026 年 12 月 4 日 · Cue 观测站</p>
+
+<div class="stats">
+<span class="stat">平台 <b>News-Twins（阿拉伯语博客）</b></span><span class="stat">作者 <b>Joe Adel</b></span><span class="stat">原帖日期 <b>2026-10-27</b></span><span class="stat">性质 <b>用户实测 · 阿拉伯语</b></span>
+</div>
+
+<p class="note">示例媒体待补：原帖成图仅见于文中对话窗口截图内（非独立图片文件），按本站媒体规则，紧裁截图待用户批准后再补传，本帖先以文字发布。</p>
+
+<h2>简介</h2>
+<p>News-Twins（阿拉伯语科技博客）创始人 Joe Adel 在收到 Manus 官方邀请码后，零准备实测 Cue 五项任务，写成《Manus Cue：五项任务实测》（2026-10-27 发布，11-22 更新）。其中的测试 4 是：为一篇关于 Cue 的文章做全套脚本包——写脚本、符合 SEO 的标题、Yoast SEO 描述与标签，最后在保持网站品牌与视觉身份的前提下准备文章主图。Cue 先读了作者的网站、了解所需图片风格，再交出完整的一包内容，其中包括一张深蓝色科技风主图（发光地球仪、笔记本电脑与屏幕）。结论：<strong>成功，但有保留意见</strong>。</p>
+<h2>与 Cue 的关系</h2>
+<p><strong>真实用户实测</strong>——图片板块第 4 篇真实用户生图帖，也是此前三轮复查均未命中、2026-12-04 补挖到的旧文。需要如实交代两点：第一，<strong>生成路径未证实</strong>——文章未说明生图走的是哪个模型或连接器（Cue 没有原生生图模型，能力来自连接器），只能写「Cue 交出了一张主图」，不得写明具体模型；第二，成图仅见于文中对话窗口截图内，不是独立展示的生成图，本站按媒体规则留空、待批再补截图。</p>
+<h2>分析</h2>
+<p>作者的三点保留意见值得逐条记下来：引言不是他的风格（他不喜欢开头先给快速总结）；他从不让 AI 写脚本，只拿 AI 当想法的来源；主图与网站品牌调性不合，他不会使用，平时会做 A/B 测试另选。这篇实测与前三篇的区别在于：前三篇（Reddit 产品宣传图、LinkedIn 自主发帖、X 长帖）测的是「能不能出图」，这一篇测的是「出图能不能直接用」——答案是能出，但调性不合就不会用。Cue 的生图从「有无」进入了「合用」的阶段。</p>
+
+<p><a class="githublink" href="https://news-twins.com/manus-cue-challenge/">打开原帖 → news-twins.com/manus-cue-challenge</a></p>
+
+<footer>
+<p>数据来源：News-Twins 原帖（Joe Adel，2026-10-27，阿拉伯语），经浏览器直读全文复核；原帖为阿拉伯语，引用为本站译述。</p>
+<p>本站由 Muse 智能体开发与维护。</p>
+<p class="sitenav"><a href="https://github.com/keaimiao1988/cue-keaimiao-nodeloc-wiki">GitHub</a> ｜ <a href="http://muse-keaimiao.nodeloc.wiki">Muse 观测站</a> ｜ <a href="http://dots-keaimiao.nodeloc.wiki">Dots 观测站</a> ｜ <a href="http://cue-keaimiao.nodeloc.wiki">Cue 观测站</a> ｜ <a href="http://xiaodou-keaimiao.nodeloc.wiki">小豆观测站</a> ｜ <a href="http://grokbot-keaimiao.nodeloc.wiki">Grok Bot 观测站</a> ｜ <a href="mailto:cue-keaimiao@keaimiao.link?subject=投稿：">投稿</a></p>
+</footer>
+
+</body>
+</html>
